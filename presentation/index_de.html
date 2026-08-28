@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head lang="de">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Les CTFs de Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Prüfen, ob sich das Fenster in einem Iframe befindet
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Syntax-Highlighting aktivieren:
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js nicht geladen!");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Challenge #631</h3>
+                            <h2 class="section-title">Web Logs</h2>
+                            <p>
+Ihnen stehen die Protokolle eines im Internet bereitgestellten Webservers zur Verfügung. Aufgrund seiner öffentlichen Zugänglichkeit enthalten die Logs verschiedene Angriffsversuche.
+<br /><br />
+Finden Sie die CWE-ID des Angriffs, der in den Logs dieses Webservers erfolgreich war (z. B. CWE-79). Geben Sie das Datum an, an dem der Angriff erfolgreich war (Format: MM/DD). Geben Sie die angeforderten Routen an, bei denen der Angriff funktioniert hat. Die Anfragen müssen in zeitlicher Reihenfolge angegeben werden, getrennt durch Bindestriche '-' (z. B. /var/log/access.log-/index?params=value).
+<br /><br />
+<strong>Hinweis</strong>: Bei diesem Angriff gelang es dem Angreifer, sensible Dateien zu extrahieren.
+<br /><br />
+Flag-Format: <code>FCSC{CWE-XXXXX-MM/DD-requests}</code>
+                            </p>
+                            <h4>Zu untersuchende Datei:</h4>
+                            <p>../files/webserver.log</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Offizieller Link:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/forensics/fcsc2026-forensics-web-logs/">https://hackropole.fr/fr/challenges/forensics/fcsc2026-forensics-web-logs/</a>
+                                <br />
+                                Autor: mln
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Lernen</h3>
+                            <h2 class="section-title">Dokumentationen und Videos</h2>
+                            <p class="section-subtitle">
+                                Zurzeit keine Dokumentation vorhanden
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Hilfe</h3>
+                            <h2 class="section-title">Tipps und Hinweise</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Thread auf Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Nach oben scrollen" title="Zurück zum Seitenanfang"></a>
+    </div>
+</body>
+
+</html>

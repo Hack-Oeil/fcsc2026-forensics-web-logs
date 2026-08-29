@@ -1,4 +1,4 @@
-# FCSC 2025 Web Logs
+# FCSC 2026 Web Logs
 
 Vous avez à disposition les logs d’un serveur web exposé sur Internet. Du fait de son exposition publique, des tentatives d’attaques variées existent dans les logs.
 
